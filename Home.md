@@ -2,7 +2,7 @@
 
 This page will tell you how to add the [publish-cmsis-example](https://github.com/Arm-Examples/publish-cmsis-example) to your GitHub repository. This assumes your repository can run actions which should be the case unless settings have been explicitly changed. See [this page](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) for information of managing your GitHub actions settings for a repository. 
 
-Examples that are published via this action will take several hours to be shown on [keil.arm.com](https://keil.arm.com) so be patient.
+Examples that are published via this action will take several hours to be shown on [keil.arm.com](https://www.keil.arm.com/boards/) so be patient.
 
 ## Create the workflow
 
@@ -22,9 +22,9 @@ More information about the `publish-cmsis-example` can be [found on this page](h
 
 ![part3](./part3.jpg)
 
-<details>
-<summary>Click me for copyable version of the workflow</summary>
-<pre>
+You can get started quickly by copying the example workflow below:
+
+```
 name: CI
 
 on:
@@ -42,17 +42,18 @@ jobs:
         with:
           branch: ${{ github.ref }}
           project-file: ./path/to/csolution.yml
-          API_TOKEN: ${{ secrets.API_TOKEN }}
-</pre>
+          PUBLISH_API_KEY: ${{ secrets.KEIL_API_TOKEN }}
+          CMSIS_API_KEY: ${{ secrets.CMSIS_API_KEY }}
+```
 
-If you want to rename [the GitHub artifact](https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts) then you can use the `output-artifact:` input with any name you want. By default, it is called `generated-outputs`.
+### Notes:
 
-*This workflow uses the `github.ref` context. This will match the git reference of the current branch or pull request. Some information on the various GitHub contexts that can be used in workflows can be [found on this page](https://docs.github.com/en/actions/learn-github-actions/contexts#github-context).*
-</details>
+* If you want to rename [the GitHub artifact](https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts) then you can use the `output-artifact:` input with any name you want. By default, it is called `generated-outputs`.
 
-*Note: If you are using a different branch then you will need to specify it correctly in the workflow file.*
+* This workflow uses the `github.ref` context. This will match the git reference of the current branch or pull request. Some information on the various GitHub contexts that can be used in workflows can be [found on this page](https://docs.github.com/en/actions/learn-github-actions/contexts#github-context).
+  * If you are using a different branch then you will need to specify it correctly in the workflow file.
 
-*Note: You use the `dry-run` input to make sure that a publish doesn't actually occur, this can be useful if you want to check a project would be publishable.*
+* You use the `dry-run` input to make sure that a publish doesn't actually occur, this can be useful if you want to check a project would be publishable.
 
 More detail on creating GitHub actions can be found [on this page](https://docs.github.com/en/actions/quickstart).
 
