@@ -24,7 +24,7 @@ More information about the `publish-cmsis-example` can be [found on this page](h
 
 You can get started quickly by copying the example workflow below:
 
-```
+```yaml
 name: CI
 
 on:
